@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %} {% block title %}{{ action }} Property - REMS{%
+endblock %} {% block content %}
+<div class="max-w-2xl mx-auto">
+  <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+    <div class="bg-gradient-to-r from-blue-600 to-blue-800 px-6 py-4">
+      <h2 class="text-2xl font-bold text-white">{{ action }} Property</h2>
+    </div>
+    <div class="p-6">
+      <form method="post" enctype="multipart/form-data" class="space-y-4">
+        {% csrf_token %} {% for field in form %}
+        <div>
+          <label
+            for="{{ field.id_for_label }}"
+            class="block text-sm font-medium text-gray-700 mb-1"
+          >
+            {{ field.label }}
+          </label>
+          {{ field }} {% if field.help_text %}
+          <p class="mt-1 text-sm text-gray-500">{{ field.help_text }}</p>
+          {% endif %} {% for error in field.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+          {% endfor %}
+        </div>
+        {% endfor %}
+
+        <div class="flex space-x-4">
+          <button
+            type="submit"
+            class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200"
+          >
+            {{ action }} Property
+          </button>
+          <a
+            href="{% url 'properties:agent_dashboard' %}"
+            class="flex-1 text-center bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-4 rounded-lg transition duration-200"
+          >
+            Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

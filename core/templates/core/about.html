@@ -1,0 +1,53 @@
+{% extends 'core/base.html' %} 
+{% block title %}About Us - REMS{% endblock %} 
+{% block content %}
+<div class="max-w-4xl mx-auto">
+  <h1 class="text-4xl font-bold text-gray-800 mb-6">About REMS</h1>
+
+  <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Our Mission</h2>
+    <p class="text-gray-700 leading-relaxed mb-6">
+      The Real Estate Management System (REMS) is designed to revolutionize the
+      way properties are bought, sold, and rented. Our platform connects agents,
+      buyers, sellers, tenants, and landlords in a seamless digital ecosystem.
+    </p>
+
+    <h2 class="text-2xl font-semibold text-gray-800 mb-4">What We Offer</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div class="p-4 bg-blue-50 rounded-lg">
+        <h3 class="font-bold text-blue-800 mb-2">🏠 Property Listings</h3>
+        <p class="text-gray-700">
+          Browse thousands of properties for sale and rent with advanced
+          filtering options.
+        </p>
+      </div>
+      <div class="p-4 bg-blue-50 rounded-lg">
+        <h3 class="font-bold text-blue-800 mb-2">👥 User Roles</h3>
+        <p class="text-gray-700">
+          Dedicated dashboards for Agents, Clients, and Administrators.
+        </p>
+      </div>
+      <div class="p-4 bg-blue-50 rounded-lg">
+        <h3 class="font-bold text-blue-800 mb-2">💳 Secure Transactions</h3>
+        <p class="text-gray-700">
+          Safe and secure payment processing for all transactions.
+        </p>
+      </div>
+      <div class="p-4 bg-blue-50 rounded-lg">
+        <h3 class="font-bold text-blue-800 mb-2">📊 Analytics</h3>
+        <p class="text-gray-700">
+          Comprehensive analytics and reporting for property management.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Technology Stack</h2>
+    <p class="text-gray-700 leading-relaxed">
+      Built with Django (Python), our platform leverages modern web technologies
+      including Tailwind CSS for a beautiful user interface, SQLite/PostgreSQL
+      for robust data management, and follows industry best practices for
+      security and performance.
+    </p>
+  </div>
+</div>
+{% endblock %}

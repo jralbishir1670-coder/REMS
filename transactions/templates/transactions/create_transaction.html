@@ -1,0 +1,126 @@
+{% extends 'core/base.html' %} {% block title %}Complete Transaction - REMS{%
+endblock %} {% block content %}
+<div class="max-w-3xl mx-auto">
+  <h1 class="text-3xl font-bold text-gray-800 mb-6">Complete Transaction</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Property Details -->
+    <div class="bg-white rounded-lg shadow-lg p-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-4">Property Details</h2>
+      {% if property.image %}
+      <img
+        src="{{ property.image.url }}"
+        alt="{{ property.title }}"
+        class="w-full h-48 object-cover rounded-lg mb-4"
+      />
+      {% else %}
+      <div
+        class="w-full h-48 bg-gradient-to-br from-gray-300 to-gray-400 rounded-lg flex items-center justify-center text-gray-600 mb-4"
+      >
+        No Image
+      </div>
+      {% endif %}
+      <h3 class="text-lg font-bold text-gray-900 mb-2">{{ property.title }}</h3>
+      <p class="text-gray-600 mb-2">📍 {{ property.location }}</p>
+      <p class="text-sm text-gray-700 mb-4">
+        {{ property.description|truncatewords:30 }}
+      </p>
+      <div class="space-y-2">
+        <div class="flex justify-between">
+          <span class="text-gray-600">Type:</span>
+          <span class="font-medium"
+            >{{ property.get_property_type_display }}</span
+          >
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-600">Agent:</span>
+          <span class="font-medium">{{ property.agent.username }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Form -->
+    <div class="bg-white rounded-lg shadow-lg p-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-4">
+        Payment Information
+      </h2>
+
+      <div class="mb-6">
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+          <p class="text-sm text-blue-800 mb-2">💳 Demo Payment Gateway</p>
+          <p class="text-xs text-blue-600">
+            This is a simulated payment. No actual charges will be made.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1"
+              >Amount</label
+            >
+            <div class="text-3xl font-bold text-blue-600">
+              ${{ property.price }}
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1"
+              >Card Number</label
+            >
+            <input
+              type="text"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="4242 4242 4242 4242"
+              value="4242 4242 4242 4242"
+              readonly
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1"
+                >Expiry</label
+              >
+              <input
+                type="text"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                placeholder="12/25"
+                value="12/25"
+                readonly
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1"
+                >CVV</label
+              >
+              <input
+                type="text"
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                placeholder="123"
+                value="123"
+                readonly
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form method="post">
+        {% csrf_token %}
+        <button
+          type="submit"
+          class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 mb-3"
+        >
+          Complete Payment
+        </button>
+        <a
+          href="{% url 'properties:property_detail' property.pk %}"
+          class="block w-full text-center bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-3 px-4 rounded-lg transition duration-200"
+        >
+          Cancel
+        </a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
